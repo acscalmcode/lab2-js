@@ -64,13 +64,14 @@ input:focus, select:focus, textarea:focus{
 
 /*Error state*/
 .error{
-    border-color: #cc0000;
+    border: 2px solid red !important;
 }
+
 
 
 /*Valid state*/
 .valid{
-    border-color: #008000;
+    border:2px solid green !important;
 }
  
 
