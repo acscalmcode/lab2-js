@@ -15,7 +15,7 @@ const website = document.getElementById("website");
 const nameError = document.getElementById("nameError");
 const emailError = document.getElementById("emailError");
 const topicError = document.getElementById("topicError");
-const commentsError = document.getElementById("commentserror");
+const commentsError = document.getElementById("commentsError");
 const websiteError = document.getElementById("websiteError");
 
 
@@ -112,4 +112,69 @@ function validateTopic(){
 
 topic.addEventListener("change",validateTopic);
 topic.addEventListener("blur",validateTopic);
+
+
+
+
+
+
+
+
+
+
+function validateComments(){
+    const commentsValue = comments.value.trim();
+
+    if (commentsValue.length<15){
+        showFieldError(
+            comments,
+            commentsError,
+            "Please enter at least 15 characters.");
+            return false;
+        
+    }
+    else{
+        clearFieldError(comments,commentsError);
+        return true;
+    }
+}
+
+
+comments.addEventListener("input",validateComments);
+comments.addEventListener("blur",validateComments);
+
+
+
+
+function validateWebsite(){
+    const websiteValue=website.value.trim();
+    if(websiteValue==""){
+        clearFieldError(website,websiteError);
+        website.classList.remove("valid")
+        return true;
+    }
+    else if (!website.checkValidity()){
+        showFieldError(
+            website,
+            websiteError,
+            "Please enter a valid website URL.")
+            return false;
+    }
+    else{
+        clearFieldError(website,websiteError);
+        return true;
+    }
+}
+
+website.addEventListener("input",validateWebsite);
+website.addEventListener("blur",validateWebsite);
+
+
+
+
+
+
+
+
+
 
