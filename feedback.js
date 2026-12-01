@@ -93,3 +93,23 @@ else{
 email.addEventListener("blur",validateEmail);
 email.addEventListener("input",validateEmail);
 
+
+
+
+function validateTopic(){
+    const topicValue=topic.value;
+    if ( topicValue===""){
+        showFieldError(
+            topic,topicError,
+            "Please select a topic.");
+            return false;
+    }
+    else{
+        clearFieldError(topic,topicError);
+        return true;
+    }
+}
+
+topic.addEventListener("change",validateTopic);
+topic.addEventListener("blur",validateTopic);
+
