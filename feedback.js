@@ -146,6 +146,9 @@ comments.addEventListener("blur",validateComments);
 
 
 
+
+
+
 function validateWebsite(){
     const websiteValue=website.value.trim();
     if(websiteValue==""){
@@ -170,7 +173,20 @@ website.addEventListener("input",validateWebsite);
 website.addEventListener("blur",validateWebsite);
 
 
+function updateCharacterCounter(){
+    const characterCount=comments.value.length;
+    counter.textContent=characterCount+"characters - minimum 15 required";
 
+    if (characterCount<15){
+        counter.classList.remove("enough");
+    }
+
+    else{
+        counter.classList.add("enough");
+    }
+}
+
+comments.addEventListener("input",updateCharacterCounter);
 
 
 
