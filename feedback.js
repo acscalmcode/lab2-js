@@ -1,6 +1,6 @@
 //Select the feedback form
 
-const form = document.getElementById("feedbackForm");
+const form = document.getElementById("feedbackform");
 
 //Select the input field
 
@@ -187,6 +187,40 @@ function updateCharacterCounter(){
 }
 
 comments.addEventListener("input",updateCharacterCounter);
+
+
+
+form.addEventListener("submit",function(event){
+    
+    
+    //stop the page from refreshing
+    event.preventDefault();
+
+    //Validate all five fields
+    const isNameValid = validateFullName();
+    const isEmailValid = validateEmail();
+    const isTopicValid = validateTopic();
+    const areCommentValid = validateComments();
+    const isWebsiteValid = validateWebsite();
+
+    //Check whether all fields are valid
+if (
+    isNameValid &&
+    isEmailValid &&
+    isTopicValid &&
+    areCommentValid &&
+    isWebsiteValid 
+   ) 
+{
+    //Show success message
+    successMessage.textContent= "Thanks for your feedback," +fullName.value.trim()+"!";
+}
+ else{
+    //stop if any field is invalid
+    successMessage.textContent="";
+ }
+
+});
 
 
 
