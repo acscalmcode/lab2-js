@@ -212,19 +212,48 @@ if (
     isWebsiteValid 
    ) 
 {
-    //Show success message
     successMessage.textContent= "Thanks for your feedback," +fullName.value.trim()+"!";
+
+    setTimeout(function(){
+        successMessage.textContent ="";
+    },4000);
+
+
 }
  else{
-    //stop if any field is invalid
     successMessage.textContent="";
  }
+ });
+
+
+
+function resetForm(){
+
+    //Clear all error message
+    nameError.textContent = "";
+    emailError.textContent = "";
+    topicError.textContent = "";
+    commentsError.textContent = "";
+    websiteError.textContent = "";
+
+
+// Remove red and green borders
+    fullName.classList.remove("error","valid");
+    email.classList.remove("error","valid");
+    topic.classList.remove("error","valid");
+    comments.classList.remove("error","valid");
+    website.classList.remove("error", "valid");
+
+// Clear success message
+successMessage.textContent = "";
+
+//Reset character counter
+counter.textContent = "0 characters - minimum 15 reguired";
+counter.classList.remove("enough");
+
+}
+
+form.addEventListener("reset",function(){
+    setTimeout(resetForm,0);
 
 });
-
-
-
-
-
-
-
